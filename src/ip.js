@@ -1,1 +1,1 @@
-export default 'http://localhost:5000';
+export default 'http://manassa-backend-production.up.railway.app;
