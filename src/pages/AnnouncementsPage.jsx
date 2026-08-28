@@ -1,0 +1,5 @@
+import { useEffect, useState } from 'react';
+import PageHeader from '../components/PageHeader';
+import { announcementsApi } from '../services/api';
+import { formatDate, formatTime } from '../utils/adapters';
+export default function AnnouncementsPage(){const [announcements,setAnnouncements]=useState([]);const [error,setError]=useState('');useEffect(()=>{announcementsApi.list().then(r=>setAnnouncements(r.announcements||[])).catch(e=>setError(e.message))},[]);return <><PageHeader title="إعلانات المدرسين" subtitle="آخر الإعلانات المنشورة على المنصة."/>{error&&<div className="form-error">{error}</div>}<div className="announcement-grid">{announcements.map(a=><article className="glass-card announcement-card" key={a._id}><div className="announcement-head"><span>{a.teacher?.name?.charAt(0)||'E'}</span><div><b>{a.teacher?.name||'EduNexus Teacher'}</b><small>{formatDate(a.publishedAt||a.createdAt)} · {formatTime(a.publishedAt||a.createdAt)}</small></div><i>{a.tag||'Announcement'}</i></div><h3>{a.title}</h3><p>{a.body}</p></article>)}</div>{!announcements.length&&!error&&<div className="empty-state glass-card">لا توجد إعلانات منشورة حاليًا.</div>}</>}

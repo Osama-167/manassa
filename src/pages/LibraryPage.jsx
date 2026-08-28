@@ -1,0 +1,3 @@
+import PageHeader from '../components/PageHeader';
+import { libraryItems } from '../data/mockData';
+export default function LibraryPage({teacher=false}){return <><PageHeader title={teacher?'مكتبة المحتوى':'مكتبتي'} subtitle={teacher?'ارفع الملفات والشرائح التي تستخدمها في الكورسات والجلسات.':'ملخصات وملفات وفيديوهات مرتبطة بكورساتك.'} actions={teacher?<button className="btn btn-primary">+ رفع ملف</button>:null}/><div className="library-grid">{libraryItems.map(x=><article className="glass-card library-card" key={x.id}><div className="file-icon">{x.icon}</div><div><span>{x.type}</span><h3>{x.title}</h3><p>{x.meta}</p></div><button className="icon-btn">⋮</button></article>)}</div></>}
