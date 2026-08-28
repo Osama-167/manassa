@@ -1,1 +1,1 @@
-export default 'http://manassa-backend-production.up.railway.app;
+export default 'https://manassa-backend-production.up.railway.app';
